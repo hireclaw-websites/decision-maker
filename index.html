@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DecisionMaker - Help Me Decide</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎯 DecisionMaker</h1>
+            <p class="subtitle">Can't decide? Let us help!</p>
+        </header>
+
+        <nav class="method-tabs">
+            <button class="tab-btn active" data-method="coin">🪙 Coin Flip</button>
+            <button class="tab-btn" data-method="random">🎲 Random Picker</button>
+            <button class="tab-btn" data-method="wheel">🎡 Wheel Spinner</button>
+            <button class="tab-btn" data-method="procon">⚖️ Pros & Cons</button>
+            <button class="tab-btn" data-method="eightball">🔮 Magic 8-Ball</button>
+        </nav>
+
+        <main class="decision-area">
+            <!-- Coin Flip -->
+            <section id="coin-section" class="method-section active">
+                <h2>Coin Flip</h2>
+                <div class="input-group">
+                    <input type="text" id="coin-option-1" placeholder="Heads (Option 1)" value="Heads">
+                    <span class="vs">VS</span>
+                    <input type="text" id="coin-option-2" placeholder="Tails (Option 2)" value="Tails">
+                </div>
+                <button class="decide-btn" onclick="flipCoin()">Flip Coin</button>
+                <div id="coin-result" class="result-display"></div>
+            </section>
+
+            <!-- Random Picker -->
+            <section id="random-section" class="method-section">
+                <h2>Random Picker</h2>
+                <div class="options-list" id="random-options">
+                    <div class="option-item">
+                        <input type="text" placeholder="Option 1" class="option-input">
+                        <button class="remove-btn" onclick="removeOption(this)">×</button>
+                    </div>
+                    <div class="option-item">
+                        <input type="text" placeholder="Option 2" class="option-input">
+                        <button class="remove-btn" onclick="removeOption(this)">×</button>
+                    </div>
+                </div>
+                <button class="add-btn" onclick="addOption()">+ Add Option</button>
+                <button class="decide-btn" onclick="pickRandom()">Pick Random</button>
+                <div id="random-result" class="result-display"></div>
+            </section>
+
+            <!-- Wheel Spinner -->
+            <section id="wheel-section" class="method-section">
+                <h2>Wheel Spinner</h2>
+                <div class="wheel-container">
+                    <canvas id="wheel-canvas" width="400" height="400"></canvas>
+                    <div class="wheel-pointer">▼</div>
+                </div>
+                <div class="wheel-options">
+                    <div class="options-list" id="wheel-options-list">
+                        <div class="option-item">
+                            <input type="text" placeholder="Option 1" class="wheel-option-input">
+                            <button class="remove-btn" onclick="removeWheelOption(this)">×</button>
+                        </div>
+                        <div class="option-item">
+                            <input type="text" placeholder="Option 2" class="wheel-option-input">
+                            <button class="remove-btn" onclick="removeWheelOption(this)">×</button>
+                        </div>
+                        <div class="option-item">
+                            <input type="text" placeholder="Option 3" class="wheel-option-input">
+                            <button class="remove-btn" onclick="removeWheelOption(this)">×</button>
+                        </div>
+                    </div>
+                    <button class="add-btn" onclick="addWheelOption()">+ Add Option</button>
+                </div>
+                <button class="decide-btn" id="spin-btn" onclick="spinWheel()">Spin the Wheel</button>
+                <div id="wheel-result" class="result-display"></div>
+            </section>
+
+            <!-- Pros & Cons -->
+            <section id="procon-section" class="method-section">
+                <h2>Pros & Cons Scorer</h2>
+                <div class="procon-header">
+                    <input type="text" id="decision-title" placeholder="What are you deciding?" class="decision-input">
+                </div>
+                <div class="procon-columns">
+                    <div class="pro-column">
+                        <h3>👍 Pros</h3>
+                        <div id="pros-list">
+                            <div class="procon-item">
+                                <input type="text" placeholder="Add a pro..." class="procon-input">
+                                <select class="weight-select">
+                                    <option value="1">Low</option>
+                                    <option value="2" selected>Medium</option>
+                                    <option value="3">High</option>
+                                </select>
+                                <button class="remove-btn" onclick="removeProCon(this)">×</button>
+                            </div>
+                        </div>
+                        <button class="add-btn small" onclick="addPro()">+ Add Pro</button>
+                    </div>
+                    <div class="con-column">
+                        <h3>👎 Cons</h3>
+                        <div id="cons-list">
+                            <div class="procon-item">
+                                <input type="text" placeholder="Add a con..." class="procon-input">
+                                <select class="weight-select">
+                                    <option value="1">Low</option>
+                                    <option value="2" selected>Medium</option>
+                                    <option value="3">High</option>
+                                </select>
+                                <button class="remove-btn" onclick="removeProCon(this)">×</button>
+                            </div>
+                        </div>
+                        <button class="add-btn small" onclick="addCon()">+ Add Con</button>
+                    </div>
+                </div>
+                <button class="decide-btn" onclick="calculateProCon()">Calculate Decision</button>
+                <div id="procon-result" class="result-display"></div>
+            </section>
+
+            <!-- Magic 8-Ball -->
+            <section id="eightball-section" class="method-section">
+                <h2>Magic 8-Ball</h2>
+                <div class="eightball-container">
+                    <div id="eightball" class="eightball">
+                        <div class="eightball-window">
+                            <div id="eightball-answer" class="eightball-answer">8</div>
+                        </div>
+                    </div>
+                </div>
+                <input type="text" id="eightball-question" placeholder="Ask a yes/no question..." class="question-input">
+                <button class="decide-btn" onclick="shakeEightBall()">Shake the Ball</button>
+                <div id="eightball-result" class="result-display"></div>
+            </section>
+        </main>
+
+        <aside class="history-panel">
+            <h3>📜 Decision History</h3>
+            <div id="history-list" class="history-list">
+                <p class="empty-history">No decisions yet. Make your first one!</p>
+            </div>
+            <button class="clear-history" onclick="clearHistory()">Clear History</button>
+        </aside>
+
+        <footer>
+            <p>Made with 💜 by DecisionMaker</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
